@@ -44,6 +44,6 @@ Miguel Rasia ([Miguel-Rasia](https://github.com/Miguel-Rasia))
 
 ## Imagens
 
-![Comparação](imagens\comparacao.png)
-![Criptografia](imagens\criptografar.png)
-![Descriptografia](imagens\descriptografar.png)
+![Comparação](imagens/comparacao.png)
+![Criptografia](imagens/criptografar.png)
+![Descriptografia](imagens/descriptografar.png)
