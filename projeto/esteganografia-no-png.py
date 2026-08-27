@@ -139,7 +139,7 @@ def descriptografar_caractere(lista_pixels):
     return caractere, continuar_flag
 
 def main():
-    print("Esteganografia com imagens.")
+    print("Criptografador de PNG em Python")
     escolha = int(input(
         "[1] Criptografar\n"
         "[2] Descriptografar\n"
@@ -165,6 +165,9 @@ def main():
             exit()
 
         descriptografar(caminho_imagem)
+
+    else:
+        print("Opção inválida.")
 
 
 if __name__ == "__main__":
