@@ -35,6 +35,31 @@ https://www.youtube.com/watch?v=Ngrtqq9AmaE&t=8475s
 ## Execução
 1. Abra os arquivos .py em uma IDE e executa o programa ou utilize-os em um terminal
 
+## Desenvolvimento
+
+### Programa PDF
+O programa foi dividido em três funções:
+
+- `main()`: exibe o menu e, de acordo com a opção escolhida pelo usuário, chama a função de criptografar ou de descriptografar.
+- `criptografar()`: abre uma janela do Tkinter para selecionar o PDF (a janela principal é ocultada com `withdraw()` para aparecer apenas a seleção de arquivo). Em seguida, o PyPDF2 lê o arquivo e copia todas as suas páginas para um novo PDF. A mensagem digitada pelo usuário é adicionada aos metadados do novo arquivo com a chave `/key`, e por fim o Tkinter abre outra janela para escolher onde salvar o resultado (nome padrão `hidden.pdf`).
+- `descriptografar()`: abre o PDF selecionado pelo usuário, lê seus metadados e exibe todos os pares chave/valor, entre eles a mensagem escondida em `/key`.
+
+A mensagem não altera o conteúdo visível do PDF, somente os metadados do arquivo, por isso o documento continua sendo aberto normalmente.
+
+### Programa PNG
+O programa utiliza a técnica de LSB (Least Significant Bit), que consiste em alterar o bit menos significativo de cada valor de cor (R, G e B) de um pixel. Como essa mudança altera a cor em no máximo 1 unidade de 255, ela é imperceptível ao olho humano.
+
+Cada caractere da mensagem ocupa 3 pixels (9 valores de cor): 8 valores guardam os bits do caractere e o nono guarda um bit de continuação, que vale `1` se ainda há mais caracteres e `0` se aquele é o último.
+
+O programa foi dividido nas seguintes partes:
+
+- **Funções de conversão** (`converter_mensagem_para_binario()`, `converter_inteiro_binario()` e `converter_binario_inteiro()`): transformam a mensagem em uma lista de binários de 8 bits (um por caractere) e convertem valores de cor entre inteiro e binário.
+- `trocar_lsb()` e `trocar_pixel_lsb()`: substituem o último bit de cada valor de cor pelo bit da mensagem e, no nono valor, pelo bit de continuação.
+- `esteganografia_lsb()`: percorre a mensagem de 3 em 3 pixels, define o bit de continuação de cada caractere e entrega os pixels modificados.
+- `criptografar()`: abre a imagem pelo Tkinter e a converte para RGB com o Pillow. Verifica se a mensagem cabe na imagem, grava os pixels alterados em uma cópia dela e abre uma janela para escolher onde salvar o novo PNG (nome padrão `imagem_criptografada.png`).
+- `descriptografar()` e `descriptografar_caractere()`: leem os pixels da imagem de 3 em 3, extraem o LSB dos 8 primeiros valores de cor para remontar o caractere e usam o nono valor para saber se devem continuar ou parar.
+- `main()`: exibe o menu e chama a função escolhida pelo usuário.
+
 ## Problemas conhecidos
 Para o programa PDF, não há nenhuma criptografia que escondade forma segura a sua mensagem, apenas uma alteração nos metadados que podem ser facilmente visualizadas por ferramentas específicas.  
 Já o programa PNG não é capaz de armazenar uma mensagem muito grande dependendo do tamanho da imagem. A quantidade máxima de caracteres é obtida pela fórmula ((comprimento da imagem * largura da imagem) / 3) - 4. Além disso se a imagem for salva ou alterada para o formato .JPEG, ela sofrerá compressões que perdem permanentemente parte do conteúdo, consequentemente há o risco de se perder parte da mensagem também. Se a mensagem possuir caracteres não presentes na tabela ASCII, eles não serão exibidos.
